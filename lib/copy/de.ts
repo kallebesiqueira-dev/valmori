@@ -24,6 +24,27 @@ export const de: Copy = {
   langLabel: "Sprache",
   languages: { it: "Italiano", fr: "Français", de: "Deutsch", en: "English" },
   line: "Milano · Aosta · Lugano · Genève · Zürich",
+  openWindow: "Öffnen",
+  windows: {
+    consiglio: {
+      title: "Der Rat",
+      place: "Lugano · See",
+      caption: "Travertin, Glas und die Linie der Alpen. Der Saal, in dem das Mandat Gestalt annimmt.",
+      alt: "Travertin-Sitzungssaal mit Blick auf den See und die Alpen.",
+    },
+    colonnato: {
+      title: "Die Kolonnade",
+      place: "Atrium · Stein",
+      caption: "Eine rationalistische Kolonnade. Goldenes Licht zwischen Stein und Glas.",
+      alt: "Rationalistische Steinkolonnade und verglastes Atrium im goldenen Licht.",
+    },
+    studio: {
+      title: "Das Studio",
+      place: "Studio · Eiche",
+      caption: "Geräucherte Eiche, Bronze und ein Linnendossier. Die Arbeit, ohne Lärm.",
+      alt: "Schreibtisch aus Eiche, Bronzekugel und Linnendossier.",
+    },
+  },
   items: [
     {
       id: "structure",

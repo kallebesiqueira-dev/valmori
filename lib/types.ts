@@ -16,6 +16,16 @@ export type ModuleId = (typeof MODULE_IDS)[number];
 export const GALLERY_IDS = ["structure", "tax", "family", "offices"] as const;
 export type GalleryId = (typeof GALLERY_IDS)[number];
 
+export const WINDOW_IDS = ["consiglio", "colonnato", "studio"] as const;
+export type WindowId = (typeof WINDOW_IDS)[number];
+
+export type WindowCopy = {
+  title: string;
+  place: string;
+  caption: string;
+  alt: string;
+};
+
 export const NAV_IDS = ["ingresso", "studio", "mandati", "risultati", "contatto"] as const;
 export type NavId = (typeof NAV_IDS)[number];
 
@@ -63,6 +73,8 @@ export type Copy = {
   langLabel: string;
   languages: Record<Lang, string>;
   line: string;
+  openWindow: string;
+  windows: Record<WindowId, WindowCopy>;
   items: {
     id: GalleryId;
     index: string;

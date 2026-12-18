@@ -24,6 +24,27 @@ export const fr: Copy = {
   langLabel: "Langue",
   languages: { it: "Italiano", fr: "Français", de: "Deutsch", en: "English" },
   line: "Milano · Aosta · Lugano · Genève · Zürich",
+  openWindow: "Ouvrir",
+  windows: {
+    consiglio: {
+      title: "Le Conseil",
+      place: "Lugano · Lac",
+      caption: "Travertin, verre et la ligne des Alpes. La salle où le mandat prend forme.",
+      alt: "Salle du conseil en travertin, ouverte sur le lac et les Alpes.",
+    },
+    colonnato: {
+      title: "La Colonnade",
+      place: "Atrium · Pierre",
+      caption: "Une colonnade rationaliste. Lumière dorée entre pierre et verre.",
+      alt: "Colonnade rationaliste et atrium vitré, lumière dorée.",
+    },
+    studio: {
+      title: "L'Étude",
+      place: "Étude · Chêne",
+      caption: "Chêne fumé, bronze et dossier de lin. Le travail, sans bruit.",
+      alt: "Bureau en chêne, sphère de bronze et dossier de lin.",
+    },
+  },
   items: [
     {
       id: "structure",

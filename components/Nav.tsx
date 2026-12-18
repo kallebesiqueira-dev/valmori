@@ -9,6 +9,10 @@ import { NAV_IDS, type NavId } from "@/lib/types";
 
 const CLOSE_MS = 180;
 
+function hoverNav() {
+  return window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches;
+}
+
 function go(id: NavId) {
   switch (id) {
     case "ingresso":
@@ -45,18 +49,18 @@ export function Nav() {
   }
 
   function hideSoon() {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (!hoverNav()) return;
     clearTimer();
     timer.current = window.setTimeout(() => setOpen(false), CLOSE_MS);
   }
 
   function enter() {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (!hoverNav()) return;
     show();
   }
 
   function onCue() {
-    if (window.matchMedia("(pointer: coarse)").matches) {
+    if (!hoverNav()) {
       clearTimer();
       setOpen((value) => !value);
       return;

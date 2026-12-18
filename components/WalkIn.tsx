@@ -249,8 +249,8 @@ export function WalkIn() {
         />
         <div className="walk-shade" />
         <div className="walk-rail" ref={railRef}>
-          <p ref={chapterRef}>{copy.chapters.facade}</p>
-          <i>
+          <p className="walk-chapter" ref={chapterRef}>{copy.chapters.facade}</p>
+          <i className="walk-line" aria-hidden="true">
             <span ref={barRef} />
           </i>
         </div>

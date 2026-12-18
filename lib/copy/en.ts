@@ -24,6 +24,27 @@ export const en: Copy = {
   langLabel: "Language",
   languages: { it: "Italiano", fr: "Français", de: "Deutsch", en: "English" },
   line: "Milano · Aosta · Lugano · Genève · Zürich",
+  openWindow: "Open window",
+  windows: {
+    consiglio: {
+      title: "The Council",
+      place: "Lugano · Lake",
+      caption: "Travertine, glass and the line of the Alps. The room where a mandate takes form.",
+      alt: "Travertine boardroom overlooking the lake and the Alps.",
+    },
+    colonnato: {
+      title: "The Colonnade",
+      place: "Atrium · Stone",
+      caption: "A rationalist colonnade. Golden light between stone and glass.",
+      alt: "Rationalist stone colonnade and glass atrium in golden light.",
+    },
+    studio: {
+      title: "The Studio",
+      place: "Studio · Oak",
+      caption: "Smoked oak, bronze and a linen dossier. The work, without noise.",
+      alt: "Smoked oak desk, brushed bronze sphere and linen dossier.",
+    },
+  },
   items: [
     {
       id: "structure",

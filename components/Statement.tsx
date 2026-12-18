@@ -36,8 +36,10 @@ export function Statement({ onOpen }: { onOpen: () => void }) {
       </section>
       <footer className="foot">
         <p>{copy.footer.legalName}</p>
-        <p>{copy.footer.rights}</p>
-        <p className="credit">{copy.footer.credit}</p>
+        <p>
+          {copy.footer.rights}
+          <span className="credit"> · {copy.footer.credit}</span>
+        </p>
       </footer>
     </>
   );

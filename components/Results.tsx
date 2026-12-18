@@ -31,7 +31,17 @@ export function Results() {
     const photos = gsap.utils.toArray<HTMLElement>(".journal-photo", folio);
     const images = gsap.utils.toArray<HTMLElement>(".journal-img", folio);
 
-    const ctx = gsap.context(() => {
+    const narrow = window.matchMedia("(max-width: 1023px)");
+    let ctx: gsap.Context | null = null;
+
+    const build = () => {
+      ctx?.revert();
+      ctx = null;
+      if (reducedMotion() || narrow.matches) {
+        gsap.set([...plates, ...photos, ...images], { clearProps: "all" });
+        return;
+      }
+      ctx = gsap.context(() => {
       gsap.fromTo(
         rule,
         { scaleX: 0 },
@@ -90,8 +100,14 @@ export function Results() {
       timeline.to(photos[2], { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "none" }, 1.36);
       timeline.to(images[2], { scale: 1, yPercent: 4, duration: 0.7, ease: "none" }, 1.36);
     }, track);
+    };
 
-    return () => ctx.revert();
+    build();
+    narrow.addEventListener("change", build);
+    return () => {
+      narrow.removeEventListener("change", build);
+      ctx?.revert();
+    };
   }, [copy.results.title]);
 
   return (
