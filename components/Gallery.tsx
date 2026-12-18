@@ -13,6 +13,42 @@ const SOURCES: Record<WindowId, string> = {
   studio: "/images/heritage.jpg",
 };
 
+function StrokeArrow({ direction }: { direction: "prev" | "next" }) {
+  return (
+    <svg
+      className={direction === "prev" ? "stroke-arrow stroke-arrow-prev" : "stroke-arrow"}
+      viewBox="0 0 40 16"
+      width="40"
+      height="16"
+      aria-hidden="true"
+    >
+      <path
+        d="M1.5 8H32.5M25.2 2.8 33.2 8l-8 5.2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.35}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function StrokeClose() {
+  return (
+    <svg className="stroke-close" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+      <path
+        d="M3.2 3.2 12.8 12.8M12.8 3.2 3.2 12.8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.35}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 type ApertureProps = {
   index: number;
   origin: DOMRect | null;
@@ -197,30 +233,33 @@ function Aperture({ index, origin, onIndex, onClose }: ApertureProps) {
     <div className="aperture" role="dialog" aria-modal="true" aria-label={label}>
       <button type="button" className="aperture-veil" ref={veilRef} aria-label={copy.close} onClick={finishClose} />
       <figure className="aperture-frame" ref={frameRef}>
-        <button type="button" className="ghost aperture-close" ref={closeRef} onClick={finishClose}>
-          {copy.close}
-        </button>
         <div className="aperture-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img ref={photoRef} className="aperture-photo" src={SOURCES[id]} alt={frame.alt} />
           <span className="shutter shutter-left" ref={leftRef} aria-hidden="true" />
           <span className="shutter shutter-right" ref={rightRef} aria-hidden="true" />
-          <div className="aperture-nav">
-            <button type="button" className="ghost" onClick={() => step(-1)} aria-label={copy.prev}>
-              ←
-            </button>
-            <span>
-              {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-            </span>
-            <button type="button" className="ghost" onClick={() => step(1)} aria-label={copy.next}>
-              →
-            </button>
-          </div>
         </div>
         <figcaption className="aperture-caption" ref={captionRef}>
-          <p className="kicker">{frame.place}</p>
-          <h2>{frame.title}</h2>
-          <p>{frame.caption}</p>
+          <button type="button" className="aperture-close" ref={closeRef} onClick={finishClose}>
+            <StrokeClose />
+            <span>{copy.close}</span>
+          </button>
+          <div className="aperture-copy">
+            <p className="kicker">{frame.place}</p>
+            <h2>{frame.title}</h2>
+            <p>{frame.caption}</p>
+          </div>
+          <div className="aperture-nav">
+            <button type="button" className="aperture-step aperture-step-prev" onClick={() => step(-1)} aria-label={copy.prev}>
+              <StrokeArrow direction="prev" />
+            </button>
+            <span className="aperture-count">
+              {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+            </span>
+            <button type="button" className="aperture-step aperture-step-next" onClick={() => step(1)} aria-label={copy.next}>
+              <StrokeArrow direction="next" />
+            </button>
+          </div>
         </figcaption>
       </figure>
     </div>,
