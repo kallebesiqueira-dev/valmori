@@ -22,7 +22,7 @@ The site is a single cinematic page. A 161-frame architectural walk leads from t
 
 - **161-frame architectural walk-in.** A native CSS sticky stage holds a `<canvas>` fixed at 1120×630. Frames are pre-decoded with `ImageBitmap` (with an `HTMLImageElement` fallback), then played through a requestAnimationFrame loop with inertia and a sub-frame alpha crossfade. The sequence holds 60fps without resizing the canvas buffer. Reduced motion shows the first frame and skips the scrub.
 - **Four languages.** Italian is the default. French, German, and English are native throughout. A switcher of inline SVG flags (Italy, France, Germany, United Kingdom) writes `?lang=` and remembers the choice in `localStorage`.
-- **Swiss design system.** Obsidian `#0c0f12`, travertine `#f3efe6` / `#ece5d8`, and champagne bronze `#b8955a`. Cormorant Garamond for titles, Plus Jakarta Sans for text, JetBrains Mono for figures. Hairlines, short radii, and centered editorial type.
+- **Swiss design system.** Obsidian `#0c0f12`, travertine `#f3efe6` / `#ece5d8`, and champagne bronze `#b8955a`. Manrope in light weights for display and editorial headlines, Inter for interface and body, IBM Plex Mono with tabular figures. Hairlines, short radii, and centered editorial type.
 - **Studio windows.** Three full-width architectural windows — Il Consiglio, Il Colonnato, and Lo Studio, localized in Italian, French, German, and English — frame `boardroom.jpg`, `colonnade.jpg`, and `heritage.jpg`. Each sits in a brushed-bronze casing. The photograph starts frosted (`blur(4px)`, softened brightness) and clears on hover, with the editorial title and an invitation: Apri finestra, Ouvrir, Öffnen, or Open window. A click runs a GSAP window reveal: the frame expands from the casement, bronze shutters part, and a panoramic lightbox opens over an 18px backdrop blur. The photograph is sharp, with place, title, and caption, previous and next controls, Escape, and arrow keys. Three columns from 1024px, two columns with a wide third window from 768px to 1023px, and one full-width column below 768px.
 - **Sticky navigation.** A floating pill shows the house mark, the active section, and the current flag. On a fine pointer at desktop width it opens on hover and closes on leave. On tablet and phone a tap opens and closes it. It also closes on Escape, an outside click, or a chosen section, and it stays inside the viewport at 390px.
 - **Il registro.** A stacked editorial monograph. On desktop, three chapters — private wealth, corporate governance, and cross-border taxation — layer on scroll. On tablet and phone they stack in the document so the text is readable and does not overlap. Each plate carries architectural photography, a short text, a figure, and the cantonal marks Lugano, Zürich, Geneva, and Zug.
@@ -38,7 +38,7 @@ The site is a single cinematic page. A 161-frame architectural walk leads from t
 | Language | TypeScript, React 19 |
 | Motion | GSAP 3, ScrollTrigger |
 | Style | Tailwind CSS v4 |
-| Type | Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono |
+| Type | Manrope, Inter, IBM Plex Mono |
 
 No environment variables are required.
 
@@ -128,7 +128,7 @@ Il sito è una sola pagina cinematografica. Una camminata architettonica di 161 
 
 - **Camminata architettonica di 161 fotogrammi.** Uno stage in CSS sticky nativo contiene un `<canvas>` fisso a 1120×630. I fotogrammi sono pre-decodificati con `ImageBitmap` (con riserva su `HTMLImageElement`) e avanzano in un ciclo requestAnimationFrame, con inerzia e una dissolvenza tra un fotogramma e il successivo. La sequenza resta a 60fps senza ridimensionare il buffer del canvas. Con il movimento ridotto resta visibile il primo fotogramma.
 - **Quattro lingue.** L’italiano è la lingua di partenza. Francese, tedesco e inglese sono redatti per intero. Un selettore di bandiere SVG (Italia, Francia, Germania, Regno Unito) scrive `?lang=` e conserva la scelta in `localStorage`.
-- **Sistema visivo svizzero.** Ossidiana `#0c0f12`, travertino `#f3efe6` / `#ece5d8`, bronzo champagne `#b8955a`. Cormorant Garamond per i titoli, Plus Jakarta Sans per il testo, JetBrains Mono per le cifre. Filetti, raggi brevi, titoli centrati.
+- **Sistema visivo svizzero.** Ossidiana `#0c0f12`, travertino `#f3efe6` / `#ece5d8`, bronzo champagne `#b8955a`. Manrope nei pesi leggeri per i titoli editoriali, Inter per l’interfaccia e il testo, IBM Plex Mono con cifre tabulari. Filetti, raggi brevi, titoli centrati.
 - **Finestre dello Studio.** Tre finestre architettoniche a tutta larghezza — Il Consiglio, Il Colonnato e Lo Studio, tradotte in italiano, francese, tedesco e inglese — incorniciano `boardroom.jpg`, `colonnade.jpg` e `heritage.jpg`. Ognuna ha un telaio in bronzo spazzolato. La fotografia parte smerigliata (`blur(4px)`, luminosità attenuata) e si schiarisce al passaggio, con il titolo e l’invito: Apri finestra, Ouvrir, Öffnen oppure Open window. Un clic avvia l’apertura GSAP: il telaio si espande dal serramento, le ante in bronzo si dividono e si apre un lightbox panoramico su uno sfondo sfocato di 18px. La fotografia è nitida, con luogo, titolo e didascalia, frecce precedente e successivo, Esc e i tasti freccia. Tre colonne da 1024px, due colonne con una terza finestra larga da 768px a 1023px, e una colonna a tutta larghezza sotto i 768px.
 - **Navigazione sticky.** Una pillola flottante mostra il marchio, la sezione attiva e la bandiera corrente. Con puntatore fine, in desktop, si apre al passaggio e si chiude all’uscita. Su tablet e telefono si apre e si chiude al tocco. Si chiude anche con Esc, con un clic esterno o alla scelta di una sezione, e resta dentro il viewport a 390px.
 - **Il registro.** Una monografia editoriale. In desktop tre capitoli — patrimonio privato, governance societaria e fiscalità transfrontaliera — si sovrappongono allo scorrimento. Su tablet e telefono si impilano nel documento, così il testo resta leggibile e non si sovrappone. Ogni tavola unisce fotografia architettonica, un testo breve, una cifra e i segni cantonali di Lugano, Zurigo, Ginevra e Zugo.
@@ -144,7 +144,7 @@ Il sito è una sola pagina cinematografica. Una camminata architettonica di 161 
 | Linguaggio | TypeScript, React 19 |
 | Movimento | GSAP 3, ScrollTrigger |
 | Stile | Tailwind CSS v4 |
-| Caratteri | Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono |
+| Caratteri | Manrope, Inter, IBM Plex Mono |
 
 Non servono variabili d’ambiente.
 
